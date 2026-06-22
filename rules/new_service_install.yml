@@ -1,0 +1,23 @@
+title: New Windows Service Installation
+id: 3a0e7998-bc4e-450f-acc7-6fe20d6acb78
+status: experimental
+description: Detects installation of a new Windows service via the Service Control Manager, a technique used for persistence and privilege escalation.
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+author: Sahil Vora
+date: 2026-06-21
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+    condition: selection
+falsepositives:
+    - Legitimate software installations that register new services
+level: low

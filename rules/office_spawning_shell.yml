@@ -1,0 +1,34 @@
+title: Office Application Spawning a Command Shell
+id: 372392e9-db7a-4bd0-a26f-854d8719cc8d
+status: experimental
+description: Detects a Microsoft Office application (Word, Excel, PowerPoint, or Outlook) spawning a command shell or script host, a common sign of malicious macro execution from a weaponized document.
+references:
+    - https://attack.mitre.org/techniques/T1204/002/
+author: Sahil Vora
+date: 2026/06/18
+tags:
+    - attack.execution
+    - attack.t1204.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+            - '\outlook.exe'
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+    condition: selection
+falsepositives:
+    - Legitimate macros in internal Office templates that call helper scripts for business automation
+    - Third-party add-ins or software that drive Office and spawn scripts as part of normal operation
+    - Administrative or software-deployment scripts launched through an Office application
+level: high
+

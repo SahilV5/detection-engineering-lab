@@ -1,0 +1,25 @@
+title: Encoded PowerShell Command Execution
+id: 6e1a2b3c-4d5e-6f70-8190-a1b2c3d4e5f6
+status: experimental
+description: Detects PowerShell executed with an encoded command argument, a common technique to obfuscate malicious payloads.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: Sahil Vora
+date: 2026/06/17
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains:
+            - '-enc'
+            - '-EncodedCommand'
+            - '-ec'
+    condition: selection
+falsepositives:
+    - Legitimate administrative scripts that use encoded commands
+level: high

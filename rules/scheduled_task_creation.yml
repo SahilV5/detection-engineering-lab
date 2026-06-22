@@ -1,0 +1,23 @@
+title: Scheduled Task Creation
+id: d09f35be-fd74-4b21-b6c1-378310d1a562
+status: experimental
+description: Detects creation of a new scheduled task, a technique used for persistence and execution of malicious payloads.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Sahil Vora
+date: 2026-06-21
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+    condition: selection
+falsepositives:
+    - Legitimate administrative or software scheduled tasks
+level: low
